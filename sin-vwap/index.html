@@ -345,7 +345,7 @@ const periodNames={full:'Completa',is:'2017–2021',oos:'2022–2026'},samples={
 let period='full',tab='home',mode='lin',opts,ds,rows,bench,ops,S,B,C,Q,tradeIdx=-1,selectedDate='2026-09-21',filtered=[],daily=[],cache=new Map(),hover=-1;
 const params=()=>({...researchDefaults,study:historicalMode,capital:+$("capital").value,lag:+$("lag").value,cost:$('cost').value,size:$('size').value});
 const run=(p,c,s,a='both',lag=opts.lag)=>{const key=[p,c,s,a,lag,opts.capital,opts.study].join('-');if(!cache.has(key))cache.set(key,summarize(runBook(samples[p],{...opts,study:opts.study&&[0].includes(lag)&&s==="risk"&&["paper","penny"].includes(c),lag,cost:c,size:s,account:a})));return cache.get(key)};
-const costLabels=['Estudio · $0,005/acción','Estudio + $0,01/acción','Estudio + 0,02 %','Solo comisión · 0,125 %','Porcentual · 0,125 % + 0,01 %','Desliz. ×2 · 0,125 % + 0,02 %','Comisión ×2 · 0,25 %','Estrés ×2 · 0,25 % + 0,02 %','Bruto · sin costos'];
+const costLabels=['Estudio · $0,005/acción','Estudio + $0,01/acción','Estudio + 0,02 %','Solo comisión · 0,125 %','Lynk · 0,135 % est.','Desliz. ×2 · 0,125 % + 0,02 %','Comisión ×2 · 0,25 %','Estrés ×2 · 0,25 % + 0,02 %','Bruto · sin costos'];
 put('cost',fees.map((f,i)=>'<option value="'+f+'">'+costLabels[i]+'</option>').join(''));
 const side=(v,r)=>v?'$'+num(v,v===.005?3:2)+'/acc.':r?pct(r,r===.00125?3:2):'—';
 function redraw(){
@@ -548,9 +548,10 @@ function overviewControls(){
 const review=data.review, testCases=review.tests;
 const titles={study:'Estudio sin VWAP',base:'Base corregida',penny:'Base + US$0,01',pct:'Base · 0,135 %',nominal:'100 % nominal · 0,135 %',stress:'Base · estrés ×2',guard:'Con límites · 0,135 %',tight:'Con límites · estrés ×2'};
 const presets={study:['risk','paper',0],papercent:['risk','penny',0],base:['risk','paper',0],penny:['risk','penny',0],pct:['risk','lynk',0],nominal:['nominal','lynk',0],stress:['risk','double',0],guard:['liquid','lynk',1],tight:['liquid','double',1]};
+const defaultView='nominal';
 let historicalMode=false;
 function applyCase(key,full=false){
- if(!Object.hasOwn(presets,key))key='base';
+ if(!Object.hasOwn(presets,key))key=defaultView;
  const [z,c,l]=presets[key];
  historicalMode=key==='study'||key==='papercent';
  if(full)period='full';
@@ -573,7 +574,7 @@ function refreshControl(){
  if(period!=='full')u.searchParams.set('period',period);
  if(location.protocol==='https:'||location.protocol==='http:'){try{history.replaceState(null,'',u.href)}catch(e){}}
  const note=study?'Reconstrucción retrospectiva. Tamaño al precio de entrada y ajuste de QQQ al cierre. Dos días se excluyen con información posterior.':opts.size==='liquid'?'El tamaño respeta el margen supuesto y el 5 % del volumen anterior. QQQ se ajusta en la siguiente apertura.':opts.size==='nominal'?'Se busca un nominal de TQQQ equivalente al saldo anterior. QQQ sigue invertido. Sin límite de riesgo al stop ni de liquidez.':'Tamaño fijado antes de entrar. Ajuste de QQQ en la apertura siguiente.';
- const cost=opts.cost==='paper'?'Sin deslizamiento.':opts.cost==='gross'?'Sin costos.':modelCosts[opts.cost].feeRate?'Tarifa simulada en ambos ETF.':'Deslizamiento supuesto en TQQQ.';
+ const cost=opts.cost==='lynk'?'En ambos ETF se simula un 0,125 % de comisión Lynk y un 0,01 % de deslizamiento por lado.':opts.cost==='paper'?'Sin deslizamiento.':opts.cost==='gross'?'Sin costos.':modelCosts[opts.cost].feeRate?'Tarifa simulada en ambos ETF.':'Deslizamiento supuesto en TQQQ.';
  put('activeNote','<span><b>'+(study?'ESTUDIO':opts.size==='liquid'?'CON LÍMITES':'SIMULACIÓN')+'</b> '+note+' '+cost+'</span> <button id="whyCase">Ver reglas</button>');
  $('whyCase').onclick=()=>show('method');
  put('printhead',$('printhead').innerHTML+' · '+(study?'Referencia histórica':'Ejecución simulada'));
@@ -583,7 +584,9 @@ function startView(){
  const q=new URLSearchParams(location.search);
  if(['full','is','oos'].includes(q.get('period')))period=q.get('period');
  if(q.has('vista'))return applyCase(q.get('vista'));
- for(const k of ['size','cost','capital','lag'])if(Array.from($(k).options).some(o=>o.value===q.get(k)))$(k).value=q.get(k);
+ const [size,cost,lag]=presets[defaultView];
+ const defaults={size,cost,lag:String(lag),capital:'25000'};
+ for(const k of Object.keys(defaults))$(k).value=Array.from($(k).options).some(o=>o.value===q.get(k))?q.get(k):defaults[k];
  redraw()
 }
 function studyHome(){

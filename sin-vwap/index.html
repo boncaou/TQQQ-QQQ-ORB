@@ -98,6 +98,31 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:860px){#nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible;padding:6px 0}#nav button{padding:5px 0;font-size:12px;background:#101a25;white-space:normal}#nav button.on{background:#362a1a}#nav button:nth-child(5){grid-column:span 2}#nav #count{display:none}.presets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}.presets button{white-space:normal;height:100%}#activeNote{padding:6px 8px;line-height:1.3;font-size:11px}.options{padding:7px}}
 @media(max-width:600px){.presets{grid-template-columns:1fr 1fr;padding:0 0 8px}.presets button{padding:5px 2px;font-size:11px}#nav button{font-size:11px}#activeNote{gap:2px}#activeNote button{display:none}.options label{font-size:11px;max-width:100%}#validation .vhead h2{font-size:19px}#validation .vhead{gap:1px}#validation article{padding:10px}#validation #marketCheck td{font-size:11px;min-width:105px}#validation small{font-size:11px}#validation .row label{display:grid}#nav button:nth-child(4){font-size:10px}.options select{min-height:28px}#home .chart{padding-top:8px}#headerDate{display:none}}
 @media print{.presets,#activeNote,#validation select,.options,#nav{display:none!important}#scenarioList button{display:inline;color:#222}#heat .cell{min-width:72px}#heat small{display:none}}
+#feeGuide{min-width:0}
+#feeGuide p{font-size:13px;line-height:1.5;max-width:none;margin:6px 0;color:var(--sub)}
+#feeGuide .feeDef b{color:#eaf1fb}
+#feeGuide .feeAssumption{color:var(--muted);font-size:12px;margin-top:12px}
+#feeCurrent{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:14px 16px;background:#132332;border:1px solid #32516a;border-left:3px solid var(--accent);border-radius:5px;margin-top:12px;font-size:13px;line-height:1.45;color:#dce8f8}
+#feeCurrent h3{color:#fff;margin:2px 0 4px}
+#feeCurrent small{font:600 10px var(--mono);letter-spacing:.8px;color:var(--accent)}
+#feeGuide .feeEquation{display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:center;color:var(--sub);font-size:12px}
+.feeEquation b{display:block;font:600 17px var(--mono);color:#f5f9ff;margin-top:3px}
+.feeEquation i{font-style:normal;font-size:16px}
+.feeEquation span:last-child b{color:#64f1ca}
+#feeGuide .feeHead,#feeGuide .feeRow{display:grid;grid-template-columns:minmax(190px,23%) minmax(0,1fr) 108px;align-items:center;gap:14px;padding:10px 12px;line-height:1.4;font-size:13px}
+#feeGuide .feeHead{background:#18293a;color:#a8bfd6;font-size:12px;margin-top:10px}
+#feeGuide .feeRow{border-bottom:1px solid var(--line);break-inside:avoid}
+#feeGuide .feeRow.picked{box-shadow:inset 3px 0 var(--accent);background:#30271c}
+#feeGuide .feeName{padding:0;text-align:left;background:none;white-space:normal;border:0;font:600 13px/1.4 'Segoe UI',Arial,sans-serif;color:#abc6ff;justify-self:start}
+#feeGuide button.feeName:hover{text-decoration:underline}
+#feeGuide .picked .feeName{color:var(--accent)}
+#feeGuide .feeHead span:last-child,.feeTotal{text-align:right}
+#feeGuide .feeTotal b{font:600 14px var(--mono)}
+#feeGuide .feeTotal small{display:none}
+#feeHelp{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:950px){#feeCurrent{grid-template-columns:1fr;gap:10px}#feeGuide .feeEquation{gap:6px;max-width:370px;width:100%;text-align:left}.feeEquation b{font-size:14px}}
+@media(max-width:760px){#feeGuide .feeHead{display:none}#feeGuide .feeRow{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 9px}#feeGuide .feeWords{grid-column:1/-1;grid-row:2;color:#d2ddec}#feeGuide .feeTotal small{display:block;color:var(--sub);font-size:10px}#feeGuide .feeName{font-size:14px}#feeCurrent{padding:10px}#feeGuide .feeEquation{font-size:11px}.feeEquation b{font-size:13px}#feeGuide button.feeName{min-height:34px}}
+@media print{#feeGuide{break-inside:auto}#feeGuide .feeName{display:block!important}#feeGuide .feeRow,#feeCurrent{break-inside:avoid}#feeHelp{display:none}}
 </style></head><body>
 <header><div class="wrap top"><div class="logo"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17v18M19 4v27M31 9v18"/><path stroke-width="7" d="M7 21v9M19 10v15M31 12v7"/></svg><b>ORB</b></div><div id="headerDate">SIMULACIÓN HISTÓRICA &nbsp; · &nbsp; USD</div><button id="print" class="small">Imprimir / PDF</button></div></header>
 <main class="wrap">
@@ -127,8 +152,15 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 <div id="detail"></div></article>
 <article><div class="row"><h2>Lista de operaciones</h2><button id="exportTrades">Exportar CSV ↓</button></div>
 <div class="row filters"><input id="query" type="search" placeholder="Fecha · AAAA-MM-DD" aria-label="Fecha"><select id="direction" aria-label="Dirección"><option value="0">Ambas direcciones</option><option value="1">Largos</option><option value="-1">Cortos</option></select><select id="why" aria-label="Salida"><option value="">Todas las salidas</option><option>Stop</option><option>10R</option><option value="EOD">Cierre</option></select><select id="set" aria-label="Grupo"><option value="">Todas las operaciones</option><option value="restored">Recuperadas de 2022</option><option value="holes">Con minutos ausentes</option><option value="extra">Adicionales al quitar VWAP</option><option value="over">Riesgo al stop &gt; 1 %</option><option value="win">Ganadoras</option><option value="loss">Perdedoras</option></select><span id="nTrades"></span></div><div id="tradeTable"></div></article></section>
-<section id="models" hidden><div class="title"></div><article id="commissionComparison" hidden></article><article><h2>Costos por cada lado de la operación</h2><p>La tabla separa el efecto de la tarifa y del tamaño. Cada columna recalcula toda la trayectoria desde el mismo capital. Cada fila permite aplicar su costo a la cartera.</p><div id="matrix"></div><div id="example"></div></article>
-<article><h2>Desglose de costos acumulados</h2><div id="costBreak"></div></article><article><h2>Cómo leer los escenarios</h2><div id="costText"></div></article></section>
+<section id="models" hidden><div class="title"></div><article id="feeGuide" aria-labelledby="feeHeading">
+<h2 id="feeHeading">¿Qué significa cada opción de costos por lado?</h2>
+<p class="feeDef"><b>Por lado</b> significa que el costo se aplica una vez al entrar y otra al salir. La <b>comisión</b> es lo que cobra el bróker. El <b>deslizamiento</b> estima cuánto se pierde al comprar más caro o vender más barato de lo previsto.</p>
+<p><b>Ejemplo de ida y vuelta.</b> Se compran y se venden 500 acciones de TQQQ a un precio de referencia de US$50. Solo en deslizamiento, un centavo por acción suma US$10 entre compra y venta. El 0,01 % del importe suma US$5. El ejemplo excluye los movimientos de QQQ.</p>
+<div id="feeCurrent" aria-live="polite"></div><div id="feeHelp"></div>
+<div class="feeHead"><span>Costos por lado</span><span>Qué se paga y en qué fondo</span><span>Ida y vuelta</span></div>
+<div id="feeList"></div><p class="feeAssumption">Las comisiones de Lynk y el deslizamiento son supuestos de simulación. La tarifa de la cuenta para estos ETF sigue pendiente de confirmar.</p></article>
+<article id="commissionComparison" hidden></article><article><h2>Costos por cada lado de la operación</h2><p>La tabla separa el efecto de la tarifa y del tamaño. Cada columna recalcula toda la trayectoria desde el mismo capital. Cada fila permite aplicar su costo a la cartera.</p><div id="matrix"></div><div id="example"></div></article>
+<article><h2>Desglose de costos acumulados</h2><div id="costBreak"></div></article><article><h2>Cómo se calcula el tamaño de la posición</h2><div id="costText"></div></article></section>
 <section id="ledger" hidden><div class="title"></div><article><div class="row"><h2>QQQ, dividendos y conciliación del saldo</h2><button id="exportDaily">Exportar CSV ↓</button></div>
 <div class="row filters"><input type="search" id="queryDaily" placeholder="Fecha · AAAA-MM-DD" aria-label="Filtrar fecha"><select id="event" aria-label="Eventos"><option value="">Todas las sesiones</option><option value="div">Dividendos</option><option value="c">Cierres sustituidos</option><option value="u">Cierres sin contraste</option><option value="miss">Incidencias de TQQQ</option><option value="t">Sesiones con ORB</option><option value="q">Solo QQQ</option></select><span id="nDays"></span></div><div id="dailyTable"></div><p id="journalNote">El saldo incluye dividendos por cobrar. En la fecha de pago pasan a caja. En la próxima apertura se reinvierten junto al neto de TQQQ. La primera compra invierte el capital inicial. Una compra de QQQ tiene signo positivo y una venta, negativo. Los CSV incluyen las columnas de control y respetan los filtros visibles.</p></article></section>
 <section id="validation" hidden>
@@ -365,7 +397,7 @@ function redraw(){
  render();
 }
 function show(id){tab=id;all('section').forEach(s=>s.hidden=s.id!==tab);all('nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===tab));render()}
-function render(){
+function render(){ syncFeeTab();
  $('activeNote').hidden=tab==='validation';
  $('printhead').hidden=tab==='validation';document.body.classList.toggle('review',tab==='validation');
  ({home:overview,stats:statistics,trades:trades,ledger:journal,models:models,method:method,validation:validation})[tab]()}
@@ -498,13 +530,13 @@ function csv(name,hs,rs){
 }
 $('exportTrades').onclick=()=>csv('operaciones','Fecha|Lado|Saldo_previo|Hora_ET|Entrada|Stop|Objetivo|Hora_salida_ET|Salida|Motivo|Acciones|Nominal|Riesgo_USD|Bruto|Comision|Deslizamiento|Neto|R_netas|Apertura_5m|Max_5m|Min_5m|Cierre_5m|Cuerpo_fraccion|Volumen_ajustado|Media_20|Vol_relativo|Factor_split|Vol_minuto_entrada|Vol_minuto_salida|Adicional_al_quitar_VWAP|Saldo_cierre|Precio_de_calculo|Riesgo_previsto|Riesgo_ejecutado|Vol_minuto_previo|Minutos_ausentes|Recuperada|Incidencia_TQQQ|Participacion_entrada|Participacion_salida|Uso_margen_estimado|Cantidad_antes_limites_extra|Max_margen|Max_volumen|Motor'.split('|'),filtered.map(r=>{let t=r.trade,s=t.signal;return [r.date,dir(t),r.before,clock(s.start),s.entry,s.stop,s.target,exitClock(r),s.exit,exitName(s.reason),t.qty,t.qty*s.entry,t.qty*s.risk,t.gross,t.commission,t.slip,t.net,t.netR,s.first,s.hi,s.lo,s.last,s.body,s.volume,s.meanVolume,s.rel,s.factor,s.volumeIn,s.volumeOut,s.extra?'Sí':'No',r.equity,s.ref,t.plannedRisk,t.risk,s.prevVol,s.holes,s.restored?'Sí':'No',r.issue,t.entryFraction,t.exitFraction,t.marginUse,t.rawQty,t.capQty,t.volQty,opts.study?'estudio':'simulacion']}));
 $('exportDaily').onclick=()=>csv('cartera','Fecha|Saldo_previo|QQQ_apertura|QQQ_cierre_diario_original|QQQ_ultimo_minuto|QQQ_cierre_usado|Resultado_precio_QQQ|Div_por_accion|Fecha_pago|Devengado|Pagado|Pendiente|Neto_TQQQ|Comision_QQQ|Deslizamiento_QQQ|Compra_venta_QQQ|Posicion_QQQ|Saldo_final|Estado_TQQQ|Volumen|Media_20|Cuerpo_fraccion|Referencia_QQQ|Caja_cierre|Incidencia_TQQQ|Minutos_TQQQ_ausentes_en_posicion|Minutos_QQQ_ausentes|Entrada_ET|Hora_ajuste_QQQ|Motor'.split('|'),daily.map(r=>[r.date,r.before,r.openQ,r.closeDaily||r.closeQ,r.closeMinute,r.closeQ,r.corePnl-r.accrued,r.div||0,r.pay,r.accrued,r.paid,r.pending,r.trade?.net||0,r.qFee,r.qSlip,r.sweep,r.holdings,r.equity,statusText(r),r.v,r.av,r.body,bench[rows.indexOf(r)].equity,r.cash,r.issue,r.trade?.signal.holes||0,r.missQ,r.trade?clock(r.trade.signal.start):"",opts.study?'cierre':'apertura',opts.study?'estudio':'simulacion']));
-function models(){ if(opts.study)return studyModels();$('commissionComparison').hidden=false;costComparison();
+function models(){ drawFeeGuide();if(opts.study)return studyModels();$('commissionComparison').hidden=false;costComparison();
  put('matrix',table(['Escenario','Comisión TQQQ','Deslizamiento TQQQ','QQQ solo',...sizeNames,'Caída¹'],fees.map((f,i)=>{const m=modelCosts[f];return ['<button>'+costLabels[i]+'</button>',side(m.feeShare,m.feeRate),side(m.slipShare,m.slipRate),money(run(period,f,'risk','qqq').equity),...sizes.map(s=>{let v=money(run(period,f,s).equity);return s===opts.size?'<strong>'+v+'</strong>':v}),pct(run(period,f,opts.size).dd)]}),false,i=>'class="clickable '+(fees[i]===opts.cost?'selected':'')+'" data-c="'+fees[i]+'"'));
  all('#matrix [data-c]').forEach(e=>e.onclick=()=>{$('cost').value=e.dataset.c;redraw()});
  const m=modelCosts[opts.cost],commission=m.feeShare*1000+50000*m.feeRate,slip=m.slipShare*1000+50000*m.slipRate;
  put('example','<p class="smalltext">¹ Caída máxima con el tamaño seleccionado, en negrita. Los importes de las seis carteras son saldos finales.</p><p><b>Ejemplo con la tarifa seleccionada.</b> Comprar y vender 500 acciones de TQQQ a US$50 cuesta '+money(commission)+' en comisiones y '+money(slip)+' en deslizamiento. En total, <b class="gold">'+money(commission+slip)+'</b> por la operación completa.</p>');
  put('costBreak',table(['Escenario','Bruto TQQQ','Comisión','Deslizamiento','Neto TQQQ','Costos QQQ','Total costos','Saldo final'],fees.map((f,i)=>{let s=run(period,f,opts.size);return [costLabels[i],money(s.net+s.fee+s.slip),money(s.fee),money(s.slip),color(s.net),money(s.qqqCost),money(s.fee+s.slip+s.qqqCost),money(s.equity)]}),false,i=>fees[i]===opts.cost?'class="selected"':''));
- put('costText','<p><b>Estudio.</b> Medio centavo de dólar por acción al entrar y otro medio al salir de TQQQ. Las dos pruebas siguientes añaden un centavo por acción o un 0,02 % por lado, solo en TQQQ. La inversión en QQQ queda sin cargos en esas tres variantes.</p><p><b>Estudio + 0,01 %.</b> TQQQ paga US$0,005 por acción y por lado. QQQ queda sin comisión. El deslizamiento de cada compra y venta es el 0,01 % del importe de esa operación en ambos ETF.</p><p><b>Mixta + 0,01 %.</b> Se mantiene la comisión del estudio en TQQQ y se cobra la tarifa estimada de Lynk del 0,125 % en QQQ. El deslizamiento sigue en 0,01 % por lado en ambos ETF. Esto permite aislar el cambio de comisión de TQQQ frente a la opción Lynk.</p><p><b>Porcentual.</b> Los escenarios porcentuales cargan cada ejecución de ambos ETF según el importe negociado, incluida la compra inicial de QQQ y sus ajustes en la apertura. En estrés se duplican tanto el 0,125 % como el 0,01 %. Son supuestos de sensibilidad, sin confirmar una tarifa aplicable a los ETF ni medir el deslizamiento real.</p><p><b>Tamaño.</b> Las reglas al 1 % usan el riesgo estimado antes de la ejecución, con topes nominales de 2× o 1× y los límites absolutos del estudio. La alternativa del 100 % nominal divide el saldo previo entre el último cierre de minuto conocido y toma acciones enteras, sin el límite de riesgo ni los topes absolutos. QQQ sigue invertido aparte. La variante de volumen conserva el riesgo de 1 % y los topes absolutos. Limita el nominal a 1× en largos y 5/6 del saldo en cortos. También limita la cantidad al 5 % del volumen del minuto anterior, ya observado. Es una prueba de sensibilidad que no garantiza el margen disponible ni el llenado.</p><p><b>Margen y volumen.</b> La regla adicional descuenta el margen estimado de QQQ y la reserva de costos antes de dimensionar TQQQ. La metodología detalla las hipótesis. El 0,125 % es una tarifa publicada para acciones y el 0,01 % es un supuesto de deslizamiento por lado.</p><p>El botón de estrés cambia únicamente los costos. El botón de base recupera US$25.000, el tamaño por riesgo con tope de 2×, la entrada de las 09:35 y la comisión del estudio. Ninguna selección activa VWAP.</p>');
+ put('costText','<p><b>Tamaño.</b> Las reglas al 1 % usan el riesgo estimado antes de la ejecución, con topes nominales de 2× o 1× y los límites absolutos del estudio. La alternativa del 100 % nominal divide el saldo previo entre el último cierre de minuto conocido y toma acciones enteras, sin el límite de riesgo ni los topes absolutos. QQQ sigue invertido aparte. La variante de volumen conserva el riesgo de 1 % y los topes absolutos. Limita el nominal a 1× en largos y 5/6 del saldo en cortos. También limita la cantidad al 5 % del volumen del minuto anterior, ya observado. Es una prueba de sensibilidad que no garantiza el margen disponible ni el llenado.</p><p><b>Margen y volumen.</b> La regla adicional descuenta el margen estimado de QQQ y la reserva de costos antes de dimensionar TQQQ. La metodología detalla las hipótesis. El 0,125 % es una tarifa publicada para acciones y el 0,01 % es un supuesto de deslizamiento por lado.</p><p>El botón de estrés cambia únicamente los costos. El botón de base recupera US$25.000, el tamaño por riesgo con tope de 2×, la entrada de las 09:35 y la comisión del estudio. Ninguna selección activa VWAP.</p>');
 }
 const markDD=(qqq=false)=>data.intraday[[period,opts.capital,opts.cost,opts.study?(qqq?'passive':'study'):(qqq?'qqq':opts.size),qqq?0:opts.lag].join('/')];
 const statusText=r=>r.trade?dir(r.trade):r.why||(opts.study&&r.issue?'Exclusión retrospectiva':opts.lag&&r.late==null?'Stop tocado antes de las 09:36':'Sin cantidad disponible');
@@ -666,6 +698,49 @@ $('forwardCSV').onclick=()=>csv('prospectivo','Version_SHA256|Sesion_ET|Estrateg
 $('gridFee').onchange=drawHeat;$('blocks').onchange=intervals;$('scaleCase').onchange=capacityTable;
 all('[data-case]').forEach(b=>b.onclick=()=>applyCase(b.dataset.case));
 
+const feeWords={
+ paper:'En TQQQ se paga medio centavo de dólar por acción al comprar y otro medio al vender. Sin deslizamiento. QQQ queda sin cargos.',
+ penny:'En TQQQ se paga medio centavo de comisión y se pierde un centavo por acción en el precio de cada compra y venta. QQQ queda sin cargos.',
+ slipOnly:'En TQQQ se paga medio centavo por acción y se suma el 0,02 % del importe de cada compra y venta por deslizamiento. QQQ queda sin cargos.',
+ studyBp:'TQQQ paga medio centavo por acción. QQQ queda sin comisión. En ambos se descuenta el 0,01 % del importe de cada compra y venta por deslizamiento.',
+ mixedBp:'TQQQ paga medio centavo por acción y QQQ paga el 0,125 % del importe. En ambos se añade un 0,01 % de deslizamiento en cada compra y venta.',
+ lynkFee:'Cada compra y venta de TQQQ o QQQ tiene una comisión del 0,125 % del importe. El precio simulado se mantiene sin deslizamiento.',
+ lynk:'En cada compra y venta de ambos fondos se suma el 0,125 % de comisión estimada y el 0,01 % de deslizamiento. El total es 0,135 % por lado.',
+ doubleSlip:'Se duplica solo el deslizamiento al 0,02 %. La comisión sigue en 0,125 %. En ambos fondos se descuenta un total del 0,145 % al comprar y otro tanto al vender.',
+ doubleFee:'Se duplica la comisión al 0,25 % del importe de cada compra y venta de ambos fondos. En esta prueba el deslizamiento es cero.',
+ double:'Se duplican los dos costos en ambos fondos. El 0,25 % de comisión y el 0,02 % de deslizamiento suman 0,27 % al comprar y otro 0,27 % al vender.',
+ gross:'Se muestra cuánto habría quedado sin descontar comisiones ni deslizamiento en TQQQ o QQQ. Sirve para medir cuánto reducen los costos el resultado.'
+};
+function feeExample(key){
+ const m=modelCosts[key],shares=500,price=50,legs=2,qty=legs*shares;
+ const commission=qty*(m.feeShare+price*m.feeRate), slip=qty*(m.slipShare+price*m.slipRate);
+ return {commission,slip,total:commission+slip}
+}
+function drawFeeGuide(){
+ const m=feeExample(opts.cost), idx=fees.indexOf(opts.cost);
+ put('feeCurrent','<div><small>SELECCIÓN ACTUAL</small><h3>'+costLabels[idx]+'</h3><div>'+feeWords[opts.cost]+'</div></div><div class="feeEquation"><span>Comisión<b>'+money(m.commission)+'</b></span><i>+</i><span>Deslizamiento<b>'+money(m.slip)+'</b></span><i>=</i><span>Total<b>'+money(m.total)+'</b></span></div>');
+ const list=fees.map((key,i)=>{
+   const active=key===opts.cost;
+   const format=opts.study&&i>1?'span':'button';
+   const attrs=format==='button'?' type="button" data-guide-choice="'+key+'" aria-pressed="'+active+'"':'';
+   return '<div class="feeRow'+(active?' picked':'')+'" data-cost-key="'+key+'"><'+format+attrs+' class="feeName">'+costLabels[i]+'</'+format+'><div class="feeWords">'+feeWords[key]+'</div><div class="feeTotal"><small>Ida y vuelta</small><b>'+money(feeExample(key).total)+'</b></div></div>'
+ }).join('');
+ put('feeList',list);
+ $('feeHelp').textContent=opts.study?'La referencia histórica admite las dos primeras tarifas. Las demás se pueden aplicar en la simulación corregida.':'El nombre de cada opción permite aplicarla a la cartera. El ejemplo usa siempre la misma cantidad de acciones.';
+ all('[data-guide-choice]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.guideChoice;
+  $('cost').value=k;resetFilters();redraw();
+  const next=all('[data-guide-choice]').find(x=>x.dataset.guideChoice===k);if(next)next.focus({preventScroll:true})
+ });
+}
+function syncFeeTab(){
+ if(!/^https?:$/.test(location.protocol))return;
+ const u=new URL(location.href);
+ if(tab==='models')u.searchParams.set('seccion','costos');
+ else if(u.searchParams.get('seccion')==='costos')u.searchParams.delete('seccion');
+ if(u.href!==location.href)try{history.replaceState(null,'',u.href)}catch(e){}
+}
+
 
 
 
@@ -679,5 +754,5 @@ $('prev').onclick=()=>inspect(tradeIdx-1);$('next').onclick=()=>inspect(tradeIdx
 for(const k of ['query','direction','why','set'])$(k).oninput=()=>{tradeTable();if(filtered.length&&!filtered.some(r=>r.date===selectedDate))inspect(ops.indexOf(filtered[0]))};
 $('queryDaily').oninput=$('event').oninput=journal;
 $('print').onclick=()=>window.print();window.addEventListener('beforeprint',()=>{hover=-1;chart()});window.addEventListener('afterprint',()=>chart());
-startView();
+const openCosts=new URLSearchParams(location.search).get('seccion')==='costos';startView();if(openCosts)show('models');
 </script></body></html>
